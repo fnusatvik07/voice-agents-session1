@@ -53,7 +53,7 @@ Each stage passes small **labelled messages** to the next (`stt_chunk`, `stt_out
 You need **Python 3.11+**, [**uv**](https://docs.astral.sh/uv/) and three API keys.
 
 ```bash
-git clone <this repo> && cd voice-agents
+git clone https://github.com/fnusatvik07/voice-agents-session1.git && cd voice-agents-session1
 cp .env.example .env          # paste your keys (see below)
 make setup                    # install everything
 make keys                     # check the keys work
