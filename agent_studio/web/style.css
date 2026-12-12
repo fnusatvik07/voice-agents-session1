@@ -57,7 +57,7 @@ header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .now.think  { background: var(--think-bg); }  .now.think b  { color: var(--think); }  .now.think .now-dot  { background: var(--think); animation: blink .8s infinite; }
 .now.tool   { background: var(--tool-bg); }   .now.tool b   { color: var(--tool); }   .now.tool .now-dot   { background: var(--tool); animation: blink .8s infinite; }
 .now.speak  { background: var(--speak-bg); }  .now.speak b  { color: var(--speak); }  .now.speak .now-dot  { background: var(--speak); animation: blink .8s infinite; }
-.nodes { display: grid; grid-template-columns: .8fr 56px 1.2fr 56px 1.2fr 56px 1.2fr 56px .8fr; align-items: stretch; }
+.nodes { display: grid; grid-template-columns: minmax(0,.8fr) 56px minmax(0,1.2fr) 56px minmax(0,1.2fr) 56px minmax(0,1.2fr) 56px minmax(0,.8fr); align-items: stretch; }
 .node { padding: 11px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--panel2); transition: border-color .2s, box-shadow .2s, background .2s; }
 .node .k { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .node .k code { text-transform: none; letter-spacing: 0; font-size: 11px; }
