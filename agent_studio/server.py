@@ -33,6 +33,12 @@ def shop_now():                                      # the page asks for this to
     return {"menu": shop.menu_rows(), "tools": shop.tool_list(), "order": shop.current_order()}
 
 
+@app.post("/reset")
+def reset():                                         # the page's "Reset" button: a fresh shop, order #1
+    shop.setup()
+    return shop_now()
+
+
 @app.websocket("/ws")
 async def phone_call(ws: WebSocket):
     await ws.accept()                                  # the browser connected: the line is open

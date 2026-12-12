@@ -43,9 +43,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function playDemoCustomer() {
   await connect();
+  const call = socket;                                       // this demo belongs to this call only
+  const over = () => socket !== call || call.readyState !== WebSocket.OPEN;   // hung up or reset?
   for (const [i, file] of CUSTOMER.entries()) {
+    if (over()) return;
     ui.note(`Customer, sentence ${i + 1} of ${CUSTOMER.length}`);
-    turnDone = false;
+    turnDone = spoke = false;
     const wav = await (await fetch(`/audio/${file}`)).arrayBuffer();
     const voice = wav.slice(44);                           // skip the 44-byte WAV header
     for (let at = 0; at < voice.byteLength; at += 3200) {  // a piece every 0.1 s, like a live mic
@@ -53,29 +56,31 @@ async function playDemoCustomer() {
       sendPiece(piece);
       playVoice(piece, 16000, "customer");                 // so the room hears the customer too
       await wait(100);
+      if (over()) return;                                  // stop at once on hang up / reset
     }
     while (!agentHasFinished()) {                          // a real mic keeps sending: silence
       sendPiece(new ArrayBuffer(3200));
       await wait(100);
+      if (over()) return;
     }
   }
   await wait(1500);
-  hangUp();
+  if (!over()) hangUp();
 }
 
 // ============================================================ 3. SHOW each message
-let turnDone = false;
+let turnDone = false, spoke = false;                      // reply written? its voice arrived?
 
 function show(msg) {
   ui.logRow(msg);                                          // the raw event list on the right
   switch (msg.type) {
     case "stt_chunk":   ui.heardSoFar(msg.transcript); break;                   // LISTEN: a guess
-    case "stt_output":  ui.heardFinal(msg.transcript, msg.ms); turnDone = false; break;  // LISTEN: final
+    case "stt_output":  ui.heardFinal(msg.transcript, msg.ms); turnDone = spoke = false; break;  // LISTEN: final
     case "tool_call":   ui.toolCall(msg.name, msg.args); break;                // THINK used a tool
     case "tool_result": ui.toolResult(msg.result); break;                      // what the tool answered
     case "agent_chunk": ui.replyPiece(msg.text, msg.ms); break;               // THINK: a few words
     case "agent_end":   ui.replyDone(); turnDone = true; break;               // THINK: reply complete
-    case "tts_chunk":   ui.voicePiece(msg.ms, playVoice(msg.audio, 24000, "agent")); whenQuiet(); break;  // SPEAK
+    case "tts_chunk":   ui.voicePiece(msg.ms, playVoice(msg.audio, 24000, "agent")); spoke = true; whenQuiet(); break;  // SPEAK
     case "order":       ui.drawOrder(msg.order); break;                         // the database changed
     case "cost":        ui.drawCost(msg); break;                                // what this call has cost
   }
@@ -85,6 +90,7 @@ function show(msg) {
 // Each piece is queued right after the previous one, so the speech is smooth.
 const speaker = new AudioContext();
 const queueEnd = { agent: 0, customer: 0 };
+const playing = new Set();                                  // so Reset can stop every sound at once
 
 function playVoice(data, rate, who) {
   const bytes = typeof data === "string" ? Uint8Array.from(atob(data), (c) => c.charCodeAt(0)).buffer : data;
@@ -97,6 +103,7 @@ function playVoice(data, rate, who) {
   player.connect(speaker.destination);
   const startAt = Math.max(queueEnd[who], speaker.currentTime + 0.05);
   player.start(startAt);
+  playing.add(player); player.onended = () => playing.delete(player);
   queueEnd[who] = startAt + sound.duration;
   return sound.duration;
 }
@@ -107,8 +114,8 @@ function whenQuiet() {                                      // after the last vo
   quiet = setTimeout(ui.yourTurn, (queueEnd.agent - speaker.currentTime) * 1000 + 400);
 }
 
-function agentHasFinished() {                               // reply written AND fully spoken
-  return turnDone && speaker.currentTime > queueEnd.agent + 1;
+function agentHasFinished() {                               // reply written, its voice arrived, and fully played
+  return turnDone && spoke && speaker.currentTime > queueEnd.agent + 1;
 }
 
 // ============================================================ the shop's menu and order (from the database)
@@ -118,3 +125,12 @@ fetch("/shop").then((r) => r.json()).then((shop) => { ui.drawMenu(shop.menu); ui
 document.getElementById("demo").onclick = () => { speaker.resume(); playDemoCustomer(); };
 document.getElementById("talk").onclick = () => { speaker.resume(); talk(); };
 document.getElementById("hangup").onclick = hangUp;
+document.getElementById("reset").onclick = async () => {      // start again from scratch
+  if (socket && socket.readyState <= WebSocket.OPEN) {          // in a call? hang up and wait for it to close
+    await new Promise((closed) => { socket.addEventListener("close", closed, { once: true }); hangUp(); });
+  }
+  playing.forEach((p) => p.stop()); playing.clear();       // silence anything still queued
+  queueEnd.agent = queueEnd.customer = 0; turnDone = false; clearTimeout(quiet);
+  const shop = await (await fetch("/reset", { method: "POST" })).json();
+  ui.freshStart(); ui.drawTools(shop.tools); ui.drawOrder(shop.order);
+};

@@ -36,6 +36,15 @@ export function callStarted() {
   clock = setInterval(() => ($("clock").textContent = ((performance.now() - started) / 1000).toFixed(1) + " s"), 100);
   setButtons(true);
 }
+export function freshStart() {                       // after Reset: everything back to the beginning
+  reset(); lastClosed = null; clearInterval(clock);
+  $("clock").textContent = "0.0 s"; $("first-sound").textContent = "–";
+  ["listen-live", "think-live", "speak-live"].forEach((id, i) =>
+    ($(id).textContent = ["AssemblyAI · speech → text", "LLM + 12 tools + database", "Cartesia · text → speech"][i]));
+  $("chat").innerHTML = `<div class="empty"><p><b>Fresh start.</b> The shop is empty and the next order is #1.</p>
+    <p class="try">Press <b>🎤 Talk to it</b> or <b>▶ Demo customer</b>.</p></div>`;
+  now("", "Fresh start: press 🎤 Talk to it, or ▶ Demo customer");
+}
 export function callEnded() {
   status("", "Not connected"); now("", "Call ended"); clearInterval(clock); setButtons(false);
 }
