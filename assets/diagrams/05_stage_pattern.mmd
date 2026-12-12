@@ -1,0 +1,7 @@
+flowchart LR
+    IN["upstream events<br/><small>AsyncIterator[Event]</small>"]:::io --> LOOP{"async for event"}:::io
+    LOOP -- "1 · yield event<br/>(pass-through)" --> OUT["downstream events<br/><small>AsyncIterator[Event]</small>"]:::io
+    LOOP -- "2 · is it mine?" --> WORK["do work<br/><small>call provider</small>"]:::llm
+    WORK -- "3 · yield NEW events" --> OUT
+    classDef io fill:#FFFFFF,stroke:#334155,stroke-width:2px,color:#0F172A
+    classDef llm fill:#EDE9FE,stroke:#6D28D9,stroke-width:2px,color:#2E1065

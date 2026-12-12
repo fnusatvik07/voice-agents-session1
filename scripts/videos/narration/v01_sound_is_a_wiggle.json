@@ -1,0 +1,10 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Before we build a voice agent, let's see what a voice actually is.",
+  "When you speak, your throat and mouth push the air in front of you, then pull back, then push again. Watch the little dots. That is the air.",
+  "Each push squeezes the air next to it, and that squeeze passes along, dot to dot. That travelling squeeze is a sound wave.",
+  "One push plus one pull is one wiggle. Fast wiggles sound high. Slow wiggles sound low.",
+  "A microphone has a very thin sheet inside. When the wave arrives, the sheet moves in and out with the air. That movement is what the computer can measure."
+ ]
+}

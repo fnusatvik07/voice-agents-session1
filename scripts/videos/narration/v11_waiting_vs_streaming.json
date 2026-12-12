@@ -1,0 +1,10 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Three parts in a row sounds slow. Here's how the sandwich stays fast.",
+  "In the waiting version, each part waits until the one before it is completely done.",
+  "So the customer hears nothing at all until every part has finished. That's almost four seconds of silence.",
+  "In the streaming version, each part starts as soon as it has something. The first sentence is spoken while the AI is still writing the rest.",
+  "Same three parts, nothing got faster. They just stopped waiting for each other, and the customer hears a reply in about one second."
+ ]
+}

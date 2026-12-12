@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant B as 🌐 Browser
+    participant S as stt_stream
+    participant A as agent_stream
+    participant T as tts_stream
+    B->>S: PCM frame (100 ms) … repeated
+    S-->>B: stt_chunk "Can I get a tur…"
+    Note over S: end of turn detected (VAD)
+    S->>A: stt_output "Can I get a turkey sandwich?"
+    A-->>B: tool_call add_to_order(item, qty)
+    A-->>B: tool_result "Added 1 x turkey…"
+    A->>T: agent_chunk "Got it."
+    A->>T: agent_chunk " Anything else?"
+    T-->>B: tts_chunk 🔊 (first audio = latency the user feels)
+    A->>T: agent_end
+    T-->>B: tts_chunk 🔊 … until reply finished

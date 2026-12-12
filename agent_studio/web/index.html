@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandwich Agent · Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ top bar -->
+  <header>
+    <div class="logo">🥪</div>
+    <div class="title">
+      <h1>Sandwich Agent · Live</h1>
+      <p>LangChain's <code>pipeline = LISTEN | THINK | SPEAK</code> on a server, talking to this page over a WebSocket</p>
+    </div>
+    <div class="pill" id="status"><i></i><span>Not connected</span></div>
+    <div class="clock" id="clock">0.0 s</div>
+    <button class="btn ghost" id="theme" title="Light / dark">☾</button>
+    <button class="btn demo" id="demo">▶ Demo customer</button>
+    <button class="btn talk" id="talk">🎤 Talk to it</button>
+    <button class="btn hangup" id="hangup" disabled>Hang up</button>
+  </header>
+
+  <!-- ============ what is happening right now -->
+  <section class="card flow">
+    <div class="now" id="now"><span class="now-dot"></span><b id="now-text">Press 🎤 Talk to it, or ▶ Demo customer</b></div>
+    <div class="nodes">
+      <div class="node io" id="node-browser">
+        <p class="k">Browser</p><h3>🎤 Caller</h3>
+        <p class="stat"><b id="n-pieces">0</b> voice pieces sent</p>
+        <div class="meter"><i id="meter-in"></i></div>
+      </div>
+      <div class="wire" id="wire-0"><span>voice</span></div>
+      <div class="node listen" id="node-listen">
+        <p class="k">1 · Listen <code>_stt_stream</code></p><h3>LISTEN</h3>
+        <p class="stat"><b id="n-guesses">0</b> stt_chunk · <b id="n-finals">0</b> stt_output</p>
+        <p class="live" id="listen-live">AssemblyAI · speech → text</p>
+      </div>
+      <div class="wire" id="wire-1"><span>text</span></div>
+      <div class="node think" id="node-think">
+        <p class="k">2 · Think <code>_agent_stream</code></p><h3>THINK</h3>
+        <p class="stat"><b id="n-tools">0</b> tool_call · <b id="n-words">0</b> agent_chunk</p>
+        <p class="live" id="think-live">LLM + 12 tools + database</p>
+      </div>
+      <div class="wire" id="wire-2"><span>reply</span></div>
+      <div class="node speak" id="node-speak">
+        <p class="k">3 · Speak <code>_tts_stream</code></p><h3>SPEAK</h3>
+        <p class="stat"><b id="n-voice">0</b> tts_chunk · <b id="n-seconds">0.0</b> s of voice</p>
+        <p class="live" id="speak-live">Cartesia · text → speech</p>
+      </div>
+      <div class="wire" id="wire-3"><span>voice</span></div>
+      <div class="node io" id="node-speaker">
+        <p class="k">Browser</p><h3>🔊 Speaker</h3>
+        <p class="stat">first sound <b id="first-sound">–</b></p>
+        <div class="meter out"><i id="meter-out"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- ============ left: the conversation -->
+    <section class="card">
+      <h2>Conversation</h2>
+      <div class="scroll" id="chat">
+        <div class="empty">
+          <p><b>🎤 Talk to it</b> and order out loud (use headphones), or <b>▶ Demo customer</b>.</p>
+          <p class="try">Try: <i>“What's today's special?”</i> · <i>“Is there nuts in the cookie?”</i> · <i>“A turkey with swiss and a lemonade”</i> ·
+            <i>“Make that two”</i> · <i>“Use coupon STUDENT10”</i> · <i>“Pick up at 1 pm”</i> · <i>“Confirm, I'm Sam”</i> · <i>“Cancel order 1”</i></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ middle: the order and the tools -->
+    <section class="col">
+      <div class="card">
+        <h2>The order <span class="src">from the database</span></h2>
+        <div class="ticket">
+          <p class="shop">THE SANDWICH SHOP</p>
+          <p class="order-no" id="order-no">order #—</p>
+          <div id="order"></div>
+          <div class="sums" id="sums"></div>
+          <p class="stamp" id="stamp" hidden></p>
+        </div>
+        <details class="menu-box"><summary>Menu <span class="src">table: menu</span></summary><div class="menu" id="menu"></div></details>
+      </div>
+      <div class="card">
+        <h2>Tools the agent can use <span class="src">shop.py</span></h2>
+        <div class="tools" id="tools"></div>
+      </div>
+    </section>
+
+    <!-- ============ right: cost, waiting time, every message -->
+    <section class="col">
+      <div class="card">
+        <h2>What this call costs <span class="src">estimate</span></h2>
+        <div id="cost"><p class="none">after the first reply</p></div>
+      </div>
+      <div class="card">
+        <h2>Waiting time after each sentence</h2>
+        <div id="timings"><p class="none">after the caller's first sentence</p></div>
+      </div>
+      <div class="card grow">
+        <h2>Every message from the server
+          <span class="filters"><button data-filter="stt_chunk" class="on">stt_chunk</button><button data-filter="agent_chunk">agent_chunk</button><button data-filter="tts_chunk">tts_chunk</button></span>
+        </h2>
+        <div class="scroll log" id="log"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span>Read the code: <code>agent_studio/shop.py</code> → <code>server.py</code> → <code>web/app.js</code> · the agent: <code>sandwich_agent/main.py</code></span>
+    <span><b class="c-listen">listen</b> · <b class="c-think">think</b> · <b class="c-speak">speak</b> · <b class="c-tool">tools</b></span>
+  </footer>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

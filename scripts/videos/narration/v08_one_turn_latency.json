@@ -1,0 +1,11 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Let's look at one turn of a conversation, and where the waiting comes from.",
+  "One turn is simple: the customer speaks, and the agent answers.",
+  "First, the agent has to be sure the customer has stopped talking. That takes a moment of listening to silence.",
+  "Then the AI thinks: what did they ask, do I need a tool, what should I say?",
+  "Then it starts speaking the answer out loud.",
+  "All the time between the customer stopping and the agent's first sound is the red gap. That's called latency. Keeping it small is the main job of a voice engineer."
+ ]
+}

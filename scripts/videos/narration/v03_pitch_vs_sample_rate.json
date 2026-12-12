@@ -1,0 +1,12 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Two numbers in audio both say 'per second', and beginners mix them up all the time. Let's separate them.",
+  "Look at the two counters. They measure very different things.",
+  "The first is pitch: how many times per second the air wiggles. More wiggles per second sounds higher, fewer sounds lower. The speaker decides this.",
+  "The second is the sample rate: how many times per second the computer measures. The computer decides this.",
+  "If the computer measures too rarely, it misses the shape of the wave, and the sound comes out wrong.",
+  "Think of a child on a swing. The swing is the pitch. A camera filming it is the sample rate. Too few photos, and you can't tell how the swing really moved.",
+  "Voice agents measure sixteen thousand times a second. That's plenty to capture a human voice clearly."
+ ]
+}

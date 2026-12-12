@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph A["① CASCADE  ·  the 'Sandwich'  (this LangChain guide)"]
+        direction LR
+        a1(("🎤")):::user --> a2["STT<br/><small>AssemblyAI · Deepgram<br/>Whisper · gpt-4o-transcribe</small>"]:::stt
+        a2 -- "text" --> a3["LLM Agent<br/><small>any text model + tools</small>"]:::llm
+        a3 -- "text" --> a4["TTS<br/><small>Cartesia · ElevenLabs<br/>OpenAI TTS</small>"]:::tts
+        a4 --> a5(("🔊")):::user
+    end
+    subgraph B["② SPEECH-TO-SPEECH  ·  native audio model"]
+        direction LR
+        b1(("🎤")):::user --> b2["One multimodal model<br/><small>gpt-realtime · Gemini Live<br/>Nova Sonic · Moshi</small>"]:::s2s --> b5(("🔊")):::user
+    end
+    subgraph C["③ HALF-CASCADE  ·  audio in, text out"]
+        direction LR
+        c1(("🎤")):::user --> c2["Audio-native LLM<br/><small>Ultravox · Qwen-Omni<br/>Gemini (audio input)</small>"]:::s2s
+        c2 -- "text" --> c3["TTS"]:::tts --> c5(("🔊")):::user
+    end
+    classDef user fill:#E2E8F0,stroke:#334155,color:#0F172A
+    classDef stt fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+    classDef llm fill:#EDE9FE,stroke:#6D28D9,stroke-width:2px,color:#2E1065
+    classDef tts fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#451A03
+    classDef s2s fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#500724

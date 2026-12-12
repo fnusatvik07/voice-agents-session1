@@ -1,0 +1,8 @@
+flowchart LR
+    A(("🗣️ You speak")):::user -- "air pressure wave" --> B["🎤 Microphone<br/><small>measures pressure<br/>16,000 times a second</small>"]:::user
+    B -- "numbers<br/>e.g. 12, -340, 2051…" --> C["Browser<br/><small>packs 1,600 numbers<br/>= 100 ms = 3,200 bytes</small>"]:::user
+    C -- "bytes over a WebSocket<br/>10 packets per second" --> D["🐍 Server"]:::io
+    D -- "bytes" --> E["Agent<br/><small>turns bytes into<br/>words or meaning</small>"]:::llm
+    classDef user fill:#E2E8F0,stroke:#334155,color:#0F172A
+    classDef io fill:#FFFFFF,stroke:#334155,stroke-width:2px,color:#0F172A
+    classDef llm fill:#EDE9FE,stroke:#6D28D9,stroke-width:2px,color:#2E1065

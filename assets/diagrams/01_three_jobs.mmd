@@ -1,0 +1,10 @@
+flowchart LR
+    U(("🧑 User")):::user
+    L["👂 LISTEN<br/><small>capture audio<br/>→ transcribe</small>"]:::stt
+    T["🧠 THINK<br/><small>understand intent<br/>reason · call tools</small>"]:::llm
+    S["🗣️ SPEAK<br/><small>generate audio<br/>→ stream it back</small>"]:::tts
+    U -- "sound waves" --> L --> T --> S -- "sound waves" --> U
+    classDef user fill:#E2E8F0,stroke:#334155,stroke-width:2px,color:#0F172A
+    classDef stt fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+    classDef llm fill:#EDE9FE,stroke:#6D28D9,stroke-width:2px,color:#2E1065
+    classDef tts fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#451A03

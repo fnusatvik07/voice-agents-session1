@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph A["Method 1 · The Sandwich  (STT → Agent → TTS)"]
+        direction LR
+        a1(("🎤 audio")):::user --> a2["Speech-to-Text<br/><small>audio → text</small>"]:::stt
+        a2 -- "text" --> a3["LLM Agent<br/><small>text → text + tools</small>"]:::llm
+        a3 -- "text" --> a4["Text-to-Speech<br/><small>text → audio</small>"]:::tts
+        a4 --> a5(("🔊 audio")):::user
+    end
+    subgraph B["Method 2 · Speech-to-Speech  (one model)"]
+        direction LR
+        b1(("🎤 audio")):::user --> b2["One audio model<br/><small>audio → audio + tools</small>"]:::s2s --> b5(("🔊 audio")):::user
+    end
+    A ~~~ B
+    classDef user fill:#E2E8F0,stroke:#334155,color:#0F172A
+    classDef stt fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+    classDef llm fill:#EDE9FE,stroke:#6D28D9,stroke-width:2px,color:#2E1065
+    classDef tts fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#451A03
+    classDef s2s fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#500724

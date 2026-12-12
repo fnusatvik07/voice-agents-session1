@@ -1,0 +1,11 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Now let's see how each of those numbers is actually stored.",
+  "Inside a computer, everything is stored as zeros and ones. Each zero or one is called a bit.",
+  "Eight bits make one byte. One byte can count from zero up to two hundred and fifty five.",
+  "That's too small for a sound measurement, so each measurement uses sixteen bits. That's two bytes.",
+  "Sixteen-bit numbers, one after another, is a format called P C M sixteen. You'll see this name in the code.",
+  "Two bytes, sixteen thousand times a second, is thirty two thousand bytes for every second of your voice."
+ ]
+}

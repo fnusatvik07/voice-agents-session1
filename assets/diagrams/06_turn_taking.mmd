@@ -1,0 +1,10 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Listening
+    Listening --> UserSpeaking: VAD speech_started
+    UserSpeaking --> UserSpeaking: partial transcripts
+    UserSpeaking --> Thinking: end-of-turn<br/>(silence timer or semantic model)
+    Thinking --> Speaking: first TTS audio
+    Speaking --> Listening: reply finished
+    Speaking --> UserSpeaking: BARGE-IN<br/>cancel LLM + TTS, flush speaker
+    Thinking --> UserSpeaking: user keeps talking<br/>(false end-of-turn)

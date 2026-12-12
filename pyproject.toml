@@ -1,0 +1,29 @@
+[project]
+name = "voice-agents-course"
+version = "0.1.0"
+description = "Teaching kit: building voice agents (cascade 'sandwich' + speech-to-speech)"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=1.3",
+    "langchain-core>=1.4",
+    "langchain-openai>=1.0",
+    "langchain-anthropic>=1.2",
+    "langgraph>=1.0.4",
+    "fastapi>=0.123",
+    "uvicorn>=0.38",
+    "websockets>=15",
+    "httpx>=0.28",
+    "python-dotenv",
+    "numpy",
+    "matplotlib",
+    "pandas",
+    "nbformat",
+    "nbconvert",
+    "jupyterlab>=4.2",
+    "ipykernel",
+    "ipywidgets>=8.1.9",
+    "sounddevice>=0.5.6",
+]
+
+[tool.uv]
+package = false

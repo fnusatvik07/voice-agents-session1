@@ -1,0 +1,10 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "There are two main ways to build a voice agent. Let's compare them.",
+  "Way one uses three separate parts: one turns speech into text, one thinks in text, and one turns text back into speech.",
+  "We call it the sandwich. The AI brain is the filling, between two layers of audio.",
+  "Way two uses one single model that hears audio and speaks audio directly, with no text in the middle. We call this speech to speech.",
+  "The sandwich gives you more control, because you can see and change every step. Speech to speech is simpler and often faster. In this class, we build the sandwich."
+ ]
+}

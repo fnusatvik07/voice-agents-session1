@@ -1,0 +1,10 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "How does your voice get from your microphone to the agent?",
+  "The browser does not wait for you to finish speaking. It starts sending straight away.",
+  "Every tenth of a second, it packs up the newest sound and sends it off. That small bundle is called a packet.",
+  "Each packet holds sixteen hundred measurements, which is three thousand two hundred bytes.",
+  "Because packets arrive while you're still talking, the server can start listening and understanding before you've finished your sentence."
+ ]
+}

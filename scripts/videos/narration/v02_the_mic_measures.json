@@ -1,0 +1,11 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "So how does that moving sheet become something a computer can store?",
+  "The computer looks at the sheet's position again and again, very quickly.",
+  "Every time it looks, it writes down one number: how far the sheet is pushed in or pulled out.",
+  "For voice agents, it does this sixteen thousand times every second.",
+  "Pushed in gives a positive number. Pulled out gives a negative number. At rest, it's zero.",
+  "And that's the big idea: the list of numbers is the sound. Play the numbers back through a speaker, and you hear the voice again."
+ ]
+}

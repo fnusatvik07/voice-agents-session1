@@ -1,0 +1,10 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Last idea: how the browser and the server stay connected.",
+  "Most of the web uses HTTP. It's like sending a letter: one question, one answer, and then the line is closed.",
+  "Voice can't work like that. Sound keeps flowing, so we need a line that stays open.",
+  "A WebSocket is that open line. Think of it as a phone call between the browser and the server.",
+  "Your voice goes up to the server, while the transcript, the tool calls, and the reply audio come back down, all at the same time."
+ ]
+}

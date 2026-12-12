@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" font-family="Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748B"/></marker>
+    <style>
+      .t{font-size:15px;font-weight:600;fill:#0F172A}
+      .s{font-size:12px;fill:#475569}
+      .h{font-size:13px;font-weight:700;letter-spacing:.06em;fill:#334155}
+      .lbl{font-size:12px;fill:#334155;font-weight:600}
+      .mono{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#334155}
+    </style>
+  </defs>
+  <rect width="1240" height="640" fill="#FFFFFF"/>
+
+  <!-- ===== Providers band ===== -->
+  <rect x="440" y="18" width="780" height="122" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="6 5"/>
+  <text x="458" y="42" class="h">☁  PROVIDERS  ·  swap with .env</text>
+  <rect x="470" y="56" width="180" height="66" rx="10" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+  <text x="560" y="84" text-anchor="middle" class="t">STT</text>
+  <text x="560" y="104" text-anchor="middle" class="s">OpenAI Realtime · AssemblyAI</text>
+  <rect x="740" y="56" width="180" height="66" rx="10" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+  <text x="830" y="84" text-anchor="middle" class="t">LLM</text>
+  <text x="830" y="104" text-anchor="middle" class="s">OpenAI · Anthropic · Gemini</text>
+  <rect x="1010" y="56" width="180" height="66" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="1100" y="84" text-anchor="middle" class="t">TTS</text>
+  <text x="1100" y="104" text-anchor="middle" class="s">OpenAI · Cartesia</text>
+
+  <!-- ===== Server ===== -->
+  <rect x="300" y="176" width="920" height="300" rx="16" fill="#FFFFFF" stroke="#334155" stroke-width="1.5"/>
+  <text x="320" y="204" class="h">🐍  FASTAPI SERVER</text>
+  <text x="320" y="222" class="mono">voice_agent/server.py</text>
+  <text x="1200" y="466" text-anchor="end" class="s">one WebSocket = one call = one pipeline</text>
+
+  <rect x="320" y="240" width="110" height="64" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="375" y="268" text-anchor="middle" class="t">/ws in</text>
+  <text x="375" y="288" text-anchor="middle" class="mono">receive_bytes</text>
+
+  <rect x="470" y="232" width="180" height="80" rx="12" fill="#CCFBF1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="560" y="264" text-anchor="middle" class="t">① stt_stream</text>
+  <text x="560" y="286" text-anchor="middle" class="s">bytes → transcripts</text>
+  <rect x="740" y="232" width="180" height="80" rx="12" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2.5"/>
+  <text x="830" y="264" text-anchor="middle" class="t">② agent_stream</text>
+  <text x="830" y="286" text-anchor="middle" class="s">transcript → tokens + tools</text>
+  <rect x="1010" y="232" width="180" height="80" rx="12" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="1100" y="264" text-anchor="middle" class="t">③ tts_stream</text>
+  <text x="1100" y="286" text-anchor="middle" class="s">sentences → audio</text>
+
+  <line x1="430" y1="272" x2="466" y2="272" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="650" y1="272" x2="736" y2="272" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="920" y1="272" x2="1006" y2="272" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <text x="693" y="262" text-anchor="middle" class="s">events</text>
+  <text x="963" y="262" text-anchor="middle" class="s">events</text>
+
+  <rect x="320" y="372" width="110" height="64" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="2"/>
+  <text x="375" y="400" text-anchor="middle" class="t">/ws out</text>
+  <text x="375" y="420" text-anchor="middle" class="mono">send_json</text>
+  <path d="M1100,312 L1100,404 L434,404" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <text x="770" y="396" text-anchor="middle" class="s">all events pass through every stage and reach the browser</text>
+  <text x="760" y="440" text-anchor="middle" class="mono">stt_chunk · stt_output · agent_chunk · tool_call · tool_result · agent_end · tts_chunk</text>
+
+  <!-- provider links -->
+  <line x1="560" y1="126" x2="560" y2="228" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-start="url(#g)" marker-end="url(#g)"/>
+  <text x="570" y="160" class="lbl">WebSocket</text>
+  <line x1="830" y1="126" x2="830" y2="228" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-start="url(#g)" marker-end="url(#g)"/>
+  <text x="840" y="160" class="lbl">HTTPS stream</text>
+  <line x1="1100" y1="126" x2="1100" y2="228" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-start="url(#g)" marker-end="url(#g)"/>
+  <text x="1110" y="160" class="lbl">HTTPS / WS</text>
+
+  <!-- ===== Browser ===== -->
+  <rect x="20" y="176" width="240" height="440" rx="16" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="202" class="h">🌐  BROWSER</text>
+  <rect x="40" y="222" width="200" height="62" rx="10" fill="#E2E8F0" stroke="#334155"/>
+  <text x="140" y="249" text-anchor="middle" class="t">🎤 Microphone</text>
+  <text x="140" y="268" text-anchor="middle" class="s">echo cancel · noise suppress</text>
+  <rect x="40" y="306" width="200" height="66" rx="10" fill="#E2E8F0" stroke="#334155"/>
+  <text x="140" y="333" text-anchor="middle" class="t">AudioWorklet</text>
+  <text x="140" y="353" text-anchor="middle" class="s">Int16 PCM · 16 kHz · 100 ms</text>
+  <line x1="140" y1="284" x2="140" y2="302" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="40" y="430" width="200" height="62" rx="10" fill="#E2E8F0" stroke="#334155"/>
+  <text x="140" y="457" text-anchor="middle" class="t">🔊 Playback</text>
+  <text x="140" y="476" text-anchor="middle" class="s">tts_chunk → 24 kHz PCM</text>
+  <rect x="40" y="520" width="200" height="72" rx="10" fill="#E2E8F0" stroke="#334155"/>
+  <text x="140" y="548" text-anchor="middle" class="t">📋 Live UI</text>
+  <text x="140" y="568" text-anchor="middle" class="s">text events → transcript, tools</text>
+
+  <path d="M240,339 C 280,339 280,272 316,272" fill="none" stroke="#0F172A" stroke-width="3" marker-end="url(#a)"/>
+  
+  <path d="M320,420 C 285,430 280,461 244,461" fill="none" stroke="#0F172A" stroke-width="3" marker-end="url(#a)"/>
+  
+  <path d="M320,430 C 290,470 290,556 244,556" fill="none" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  
+
+  <!-- footer -->
+  <text x="300" y="520" class="h">WHERE THE LATENCY GOES  (measured in notebook 04)</text>
+  <rect x="300" y="534" width="140" height="26" rx="5" fill="#CCFBF1" stroke="#0F766E"/><text x="370" y="552" text-anchor="middle" class="s">end-of-turn detect</text>
+  <rect x="444" y="534" width="230" height="26" rx="5" fill="#EDE9FE" stroke="#6D28D9"/><text x="559" y="552" text-anchor="middle" class="s">LLM (×2 when a tool is called)</text>
+  <rect x="678" y="534" width="110" height="26" rx="5" fill="#FEF3C7" stroke="#B45309"/><text x="733" y="552" text-anchor="middle" class="s">TTS first byte</text>
+  <text x="800" y="552" class="s">→ first audio the user hears</text>
+  <text x="300" y="590" class="s">Every arrow is a stream: each stage starts working before the previous stage has finished.</text>
+</svg>

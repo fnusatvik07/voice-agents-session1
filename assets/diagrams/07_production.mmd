@@ -1,0 +1,28 @@
+flowchart LR
+    subgraph Edge["Transport"]
+        direction TB
+        ph["📞 Phone · SIP / PSTN<br/><small>Twilio · Vonage · Telnyx<br/>8 kHz μ-law</small>"]:::user
+        wr["🌐 WebRTC<br/><small>LiveKit · Daily<br/>Opus, jitter buffer, AEC</small>"]:::user
+    end
+    subgraph Core["Voice orchestration"]
+        direction TB
+        vad["VAD + turn detector<br/><small>Silero · smart-turn · semantic VAD</small>"]:::stt
+        int["Interruption manager<br/><small>barge-in · backchannels</small>"]:::stt
+        pipe["Cascade or S2S core"]:::llm
+        vad --> int --> pipe
+    end
+    subgraph Ops["Around the core"]
+        direction TB
+        obs["Tracing & metrics<br/><small>LangSmith · Langfuse · TTFA p50/p95</small>"]:::io
+        ev["Evals<br/><small>WER · task success · simulated callers</small>"]:::io
+        gr["Guardrails & compliance<br/><small>PII redaction · recording consent</small>"]:::io
+    end
+    ph --> vad
+    wr --> vad
+    pipe --> obs
+    pipe --> ev
+    pipe --> gr
+    classDef user fill:#E2E8F0,stroke:#334155,color:#0F172A
+    classDef io fill:#FFFFFF,stroke:#334155,stroke-width:2px,color:#0F172A
+    classDef stt fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+    classDef llm fill:#EDE9FE,stroke:#6D28D9,stroke-width:2px,color:#2E1065

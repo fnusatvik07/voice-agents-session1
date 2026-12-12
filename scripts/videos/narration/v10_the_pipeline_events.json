@@ -1,0 +1,11 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Now let's look inside the sandwich project we'll run today.",
+  "The whole project is three stages on one conveyor belt. Things called events ride along it.",
+  "The listen stage takes in the audio bytes and turns them into text events: first rough guesses, then the final transcript.",
+  "The think stage reads the transcript, calls tools like 'add to order', and writes the reply, a few words at a time.",
+  "The speak stage turns those words into audio events that the browser can play.",
+  "And here's the trick: every stage passes all the events along, not just its own. So the browser sees everything: the transcript, the tool calls, and the audio."
+ ]
+}

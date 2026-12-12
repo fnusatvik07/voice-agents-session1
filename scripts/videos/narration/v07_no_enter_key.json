@@ -1,0 +1,11 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Here's a problem that only exists in voice.",
+  "When you type to a chatbot, you press Enter, and it knows you're done. When you talk, there is no Enter key.",
+  "So the agent has to listen to the silence after you speak.",
+  "But people pause in the middle of sentences, to think or breathe. A short pause doesn't mean they're finished.",
+  "Only when the silence lasts long enough does the agent decide: okay, the customer is done. Now it's my turn.",
+  "Getting this right is hard. Wait too little, and you cut people off. Wait too long, and the agent feels slow."
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "voice": "cedar",
+ "lines": [
+  "Here's why voice is harder than text for a computer.",
+  "Text is stored as numbers too. Each letter is one number, usually one byte.",
+  "Voice is stored differently: not as letters, but as those air pressure measurements.",
+  "The same sentence about a turkey sandwich is seventy seven bytes as text, but about two hundred and twenty two thousand bytes as audio.",
+  "And there's a bigger difference. Text bytes are the letters themselves. Voice bytes are just air pressure. Nowhere in them does it say 'turkey'.",
+  "So to find the words inside a voice, we need an AI model that listens. That's the first job of every voice agent."
+ ]
+}
