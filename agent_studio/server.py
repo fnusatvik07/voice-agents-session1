@@ -6,18 +6,22 @@ The browser sends voice pieces over a WebSocket. We push them through the pipeli
 (LISTEN | THINK | SPEAK: LangChain's stages from sandwich_agent/main.py, with the
 shop agent from shop.py as the brain) and send every message back to the browser.
 """
+import os
 import re
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.staticfiles import StaticFiles
 
 import shop                            # the database, the tools, and the pipeline
+import terminal_log as log             # the colourful live log in this terminal
 from events import event_to_dict       # a message -> JSON (from LangChain's project)
 
 ROOT = Path(__file__).resolve().parent.parent
+MODEL = os.getenv("LLM_MODEL", "openai:gpt-4.1-mini")
 app = FastAPI()
+log.banner(8010, MODEL)
 
 # What each service costs (US dollars, December 2026 list prices: check the providers' pricing pages).
 PRICES = {
@@ -26,6 +30,15 @@ PRICES = {
     "think_per_m_out": 4.50,          #                         per million output tokens
     "speak_per_k_chars": 0.05,        # Cartesia text-to-speech, per 1,000 characters (Pro plan)
 }
+
+
+@app.middleware("http")
+async def show_requests(request: Request, call_next):   # print the page's normal web requests too
+    what = {"/": "the page", "/shop": "menu, tools and the open order (from the database)",
+            "/reset": "a fresh shop: order #1"}.get(request.url.path)
+    if what:
+        log.http(request.method, request.url.path, what)
+    return await call_next(request)
 
 
 @app.get("/shop")
@@ -44,27 +57,40 @@ async def phone_call(ws: WebSocket):
     await ws.accept()                                  # the browser connected: the line is open
     start = time.time()
     used = {"voice_bytes": 0, "reply_chars": 0, "tokens_at_start": tokens_so_far()}
+    call = log.CallLog(f"{ws.client.host}:{ws.client.port}")   # the terminal log for this call
+    last_cost = {}
 
     async def voice_pieces():                          # the browser's voice, one piece at a time
         try:
             while True:
                 piece = await ws.receive_bytes()       # 3,200 bytes = 0.1 s of voice
                 used["voice_bytes"] += len(piece)
+                call.voice_in(piece)
                 yield piece
         except WebSocketDisconnect:                    # the browser hung up
             return
 
-    async for event in shop.pipeline.atransform(voice_pieces()):
-        message = event_to_dict(event)                 # e.g. {"type": "stt_output", "transcript": "..."}
-        message["ms"] = round((time.time() - start) * 1000)   # when it happened, for the page's timeline
-        await ws.send_json(message)                    # send it to the browser
+    try:
+        async for event in shop.pipeline.atransform(voice_pieces()):
+            message = event_to_dict(event)             # e.g. {"type": "stt_output", "transcript": "..."}
+            message["ms"] = round((time.time() - start) * 1000)   # when it happened, for the page's timeline
+            await ws.send_json(message)                # send it to the browser
+            call.event(event, MODEL)                   # ...and show it in the terminal
 
-        if event.type == "tool_result":                # a tool may have changed the database:
-            await ws.send_json({"type": "order", "order": shop.current_order()})
-        if event.type == "agent_chunk":                # count what SPEAK has to say (voice tags removed)
-            used["reply_chars"] += len(re.sub(r"<[^>]*>", "", event.text))
-        if event.type == "agent_end":                  # after every reply: what this call has cost so far
-            await ws.send_json({"type": "cost", **cost(used)})
+            if event.type == "tool_result":            # a tool may have changed the database:
+                order = shop.current_order()
+                await ws.send_json({"type": "order", "order": order})
+                call.database(order)
+            if event.type == "agent_chunk":            # count what SPEAK has to say (voice tags removed)
+                used["reply_chars"] += len(re.sub(r"<[^>]*>", "", event.text))
+            if event.type == "agent_end":              # after every reply: what this call has cost so far
+                c = cost(used)
+                await ws.send_json({"type": "cost", **c})
+                call.turn_cost(c, last_cost); last_cost = c
+    except Exception as e:                             # usually: the browser closed the line mid-message
+        print(f"   (call stopped: {type(e).__name__})")
+    finally:
+        call.ended(last_cost)
 
 
 def tokens_so_far():
