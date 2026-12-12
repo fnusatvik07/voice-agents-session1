@@ -1,0 +1,12 @@
+<section id="think-what" class="think">
+<p class="kicker think">Part 3 · The Sandwich project · THINK</p>
+<h2>THINK: text in, reply and tool calls out</h2>
+<img class="dia" src="/_blob/e2a43a3e899ffd0875fe367479854042" alt="">
+<div class="keys">
+<div class="key"><h3>An agent</h3><p>An LLM plus <b>instructions</b>, <b>tools</b> and <b>memory</b>, made with LangChain's <code>create_agent</code>.</p></div>
+<div class="key"><h3>Tools</h3><p>Normal Python functions the AI may call, like <code>add_to_order</code>. It reads each description.</p></div>
+<div class="key"><h3>Only on a full sentence</h3><p>It waits for <code>stt_output</code>, then streams its reply a few words at a time.</p></div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>33</p></div>
+<aside>THINK is the LangChain part. An agent is four ingredients: the model, the instructions, the tools, and memory so it remembers earlier sentences in the same call. Tools are just Python functions; the text under each def is what the AI reads to decide when to use it.</aside>
+</section>

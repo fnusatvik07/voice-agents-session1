@@ -1,0 +1,13 @@
+<section id="three-rules" class="split">
+<div class="txt"><p class="kicker ">Part 3 · The Sandwich project</p>
+<h2>Every stage follows three rules</h2>
+<div style="display:flex;flex-direction:column;gap:30px;margin-top:44px">
+<div><h3>1 · Pass everything on</h3><p class="body"><code>yield event</code>, so the browser sees it all.</p></div>
+<div><h3>2 · React to your event</h3><p class="body"><code>if event.type == "stt_output":</code> thinking starts only when a full sentence arrives.</p></div>
+<div><h3>3 · Add what you made</h3><p class="body"><code>yield AgentChunkEvent(...)</code>: text, tool calls or audio.</p></div>
+</div>
+</div>
+<img class="pic" src="/_blob/5e5bcf76b554d6500fe864f1089356d5" alt="Three interlocking gears, blue, green and orange, with glowing tokens passing between them.">
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>30</p></div>
+<aside>Each stage is written as an async generator. Don't let the name scare anyone. It's a function that takes a stream of things in and gives a stream of things out, one at a time, as they happen, instead of waiting for everything. yield is the Python word for give this one out now. In Notebook 3 you can watch each of these stages run on its own.</aside>
+</section>

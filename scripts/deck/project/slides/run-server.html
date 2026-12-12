@@ -1,0 +1,16 @@
+<section id="run-server" class="split">
+<div class="txt"><p class="badge">Live demo</p>
+<h2>Talk to the agent in your browser</h2>
+<div class="term" style="margin-top:40px"><div class="bar"><i></i><i></i><i></i></div>
+<pre style="font-size:24px"><span class="p">$</span> make server
+<span class="dim"># uv run uvicorn my_server.step3_agent:app --port 8000</span></pre></div>
+<table class="tbl" style="margin-top:26px">
+<tr><td class="k"><code>uvicorn</code></td><td>runs the server and keeps it listening</td></tr>
+<tr><td class="k"><code>step3_agent:app</code></td><td>the file, and the variable <code>app</code> in it</td></tr>
+<tr><td class="k"><code>--port 8000</code></td><td>open <code>localhost:8000</code></td></tr>
+</table>
+</div>
+<img class="pic" src="/_blob/1f5a8de0acc71a16d07cfeeed37965ad" alt="A headset with a small microphone, glowing orange.">
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>36</p></div>
+<aside>Use headphones! Otherwise the microphone hears the agent's voice and thinks it's a new customer. Open localhost 8000, click start, allow the microphone, and order a sandwich. Then add a second one, then confirm. The transcript, the tool calls and the reply text all appear live on the page. Stop the server with Control C.</aside>
+</section>

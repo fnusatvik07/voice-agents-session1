@@ -1,0 +1,35 @@
+<section id="listen-code" class="listen">
+<p class="kicker listen">Part 3 · The Sandwich project · LISTEN</p>
+<h2><code>_stt_stream</code>, line by line</h2>
+<p class="file">📄 <b>sandwich_agent/main.py</b></p>
+<div class="codewrap">
+<div class="codebox">
+<div class="ln"><span class="no">102</span><span class="tx"><span class="kw">async def</span> _stt_stream(</span></div>
+<div class="ln"><span class="no">103</span><span class="tx">    audio_stream: AsyncIterator[bytes],</span></div>
+<div class="ln"><span class="no">104</span><span class="tx">) -&gt; AsyncIterator[VoiceAgentEvent]:</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">124</span><span class="tx">    stt = AssemblyAISTT(sample_rate=16000)</span><span class="mk">1</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">126</span><span class="tx">    <span class="kw">async def</span> send_audio():</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">137</span><span class="tx">            <span class="kw">async for</span> audio_chunk <span class="kw">in</span> audio_stream:</span><span class="mk">2</span></div>
+<div class="ln"><span class="no">138</span><span class="tx">                <span class="kw">await</span> stt.send_audio(audio_chunk)</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">141</span><span class="tx">            <span class="kw">await</span> stt.close()</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">145</span><span class="tx">    send_task = asyncio.create_task(send_audio())</span><span class="mk">3</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">151</span><span class="tx">        <span class="kw">async for</span> event <span class="kw">in</span> stt.receive_events():</span><span class="mk">4</span></div>
+<div class="ln"><span class="no">152</span><span class="tx">            <span class="kw">yield</span> event</span></div>
+</div>
+<div class="callouts">
+<div class="callout"><span class="mk">1</span><p><b>Connect</b> to AssemblyAI. 16,000 measurements a second, like Notebook 1.</p></div>
+<div class="callout"><span class="mk">2</span><p>Take each voice piece as it arrives and <b>send</b> it straight away.</p></div>
+<div class="callout"><span class="mk">3</span><p>Run the sender <b>in the background</b>, so we can listen at the same time.</p></div>
+<div class="callout"><span class="mk">4</span><p>Meanwhile <b>receive</b> what AssemblyAI heard and give it out with <code>yield</code>.</p></div>
+<div class="runit"><p><span>$</span> make listen-mic</p><small>talk, and watch stt_chunk guesses turn into the final stt_output</small></div>
+</div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>32</p></div>
+<aside>Walk the four numbered lines. yield means give this one out now. Then run make listen-mic and say a sentence: grey guesses appear while you speak, then the blue final sentence. make listen does the same with the recorded customer.</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="messages">
+<p class="kicker ">Part 3 · The Sandwich project</p>
+<h2>The stages talk with small labelled messages</h2>
+<img class="dia" src="/_blob/1c8db4fef343dcca22cd9da7494121b2" alt="">
+<div class="keys">
+<div class="key"><h3>A label and some data</h3><p>Each message has a <code>type</code>, like <code>stt_output</code>, and what it carries: text, a tool call or voice.</p></div>
+<div class="key"><h3>Pass everything on</h3><p>Each stage passes every message it receives to the next one, then adds its own.</p></div>
+<div class="key"><h3>The browser sees it all</h3><p>At the end, every message goes to the browser. That's how the page shows each step.</p></div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>29</p></div>
+<aside>LangChain calls these messages events; they're defined in events.py. Don't worry about the classes, just the labels. stt_chunk: a guess of what was said so far. stt_output: the final sentence. tool_call: the AI used a tool. agent_chunk: a few words of the reply. tts_chunk: a bit of voice. You'll see these exact names in the terminal and in the browser.</aside>
+</section>

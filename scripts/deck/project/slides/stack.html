@@ -1,0 +1,17 @@
+<section id="stack">
+<p class="kicker ">Part 5 · The market</p>
+<h2>The voice AI stack, layer by layer</h2>
+<div class="stack">
+<div class="layer" style="--lc:#8E8E98"><h3>Phone & browser<small>how the voice arrives</small></h3><div class="chips2"><p class="c2 us">✓ WebSocket</p><p class="c2">WebRTC</p><p class="c2">Twilio</p><p class="c2">Telnyx</p><p class="c2">Vonage</p><p class="c2">Plivo</p></div></div>
+<div class="layer" style="--lc:var(--blue)"><h3>1 · Listen<small>speech-to-text</small></h3><div class="chips2"><p class="c2 us">✓ AssemblyAI</p><p class="c2">Deepgram</p><p class="c2">ElevenLabs Scribe</p><p class="c2">Speechmatics</p><p class="c2">Cartesia Ink</p><p class="c2">OpenAI Whisper</p></div></div>
+<div class="layer" style="--lc:var(--lime)"><h3>2 · Think<small>the LLM</small></h3><div class="chips2"><p class="c2 us">✓ OpenAI GPT</p><p class="c2">Anthropic Claude</p><p class="c2">Google Gemini</p><p class="c2">Llama on Groq</p></div></div>
+<div class="layer" style="--lc:var(--orange)"><h3>3 · Speak<small>text-to-speech</small></h3><div class="chips2"><p class="c2 us">✓ Cartesia Sonic</p><p class="c2">ElevenLabs</p><p class="c2">Inworld</p><p class="c2">Deepgram Aura</p><p class="c2">Rime</p><p class="c2">OpenAI TTS</p></div></div>
+<div class="layer" style="--lc:var(--violet)"><h3>…or one model<small>speech-to-speech</small></h3><div class="chips2"><p class="c2">OpenAI Realtime</p><p class="c2">Gemini Live</p><p class="c2">Amazon Nova Sonic</p><p class="c2">Kyutai Moshi</p></div></div>
+<div class="layer" style="--lc:var(--lime)"><h3>The glue<small>frameworks</small></h3><div class="chips2"><p class="c2 us">✓ LangChain</p><p class="c2">Pipecat</p><p class="c2">LiveKit Agents</p><p class="c2">TEN Framework</p></div></div>
+<div class="layer" style="--lc:var(--orange)"><h3>All-in-one<small>hosted platforms</small></h3><div class="chips2"><p class="c2">Vapi</p><p class="c2">Retell</p><p class="c2">Bland</p><p class="c2">ElevenLabs Agents</p><p class="c2">Deepgram Voice Agent</p><p class="c2">Synthflow</p></div></div>
+<div class="layer" style="--lc:#8E8E98"><h3>Testing<small>practice callers, quality checks</small></h3><div class="chips2"><p class="c2">LangSmith</p><p class="c2">Coval</p><p class="c2">Hamming</p><p class="c2">Cekura</p></div></div>
+</div>
+<p class="legend2"><b>✓</b> what we used or showed today</p>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>46</p></div>
+<aside>This is the whole map on one slide, and the point is: you already know every layer. The browser and WebSocket brought the voice in. AssemblyAI listened. An OpenAI model thought. Cartesia spoke. LangChain glued it together. Everything else on this slide is an alternative for one of those layers. Platforms like Vapi bundle all the layers for you. Speech-to-speech models replace the middle three with one model. Names change every few months, but the layers don't.</aside>
+</section>

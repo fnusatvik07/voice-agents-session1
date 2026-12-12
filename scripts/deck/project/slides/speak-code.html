@@ -1,0 +1,40 @@
+<section id="speak-code" class="speak">
+<p class="kicker speak">Part 3 · The Sandwich project · SPEAK</p>
+<h2><code>_tts_stream</code>, line by line</h2>
+<p class="file">📄 <b>sandwich_agent/main.py</b></p>
+<div class="codewrap">
+<div class="codebox">
+<div class="ln"><span class="no">240</span><span class="tx"><span class="kw">async def</span> _tts_stream(</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">267</span><span class="tx">    tts = CartesiaTTS()</span><span class="mk">1</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">269</span><span class="tx">    <span class="kw">async def</span> process_upstream() -&gt; AsyncIterator[VoiceAgentEvent]:</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">281</span><span class="tx">        buffer = <span class="st">&quot;&quot;</span></span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">283</span><span class="tx">            <span class="kw">async for</span> event <span class="kw">in</span> event_stream:</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">285</span><span class="tx">                <span class="kw">yield</span> event</span></div>
+<div class="ln"><span class="no">286</span><span class="tx">                <span class="kw">if</span> event.type == <span class="st">&quot;agent_chunk&quot;</span>:</span></div>
+<div class="ln"><span class="no">287</span><span class="tx">                    buffer += event.text</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">289</span><span class="tx">                    *finished, buffer = re.split(r&quot;(?&lt;=[.!?])\s+&quot;, buffer)</span><span class="mk">2</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">291</span><span class="tx">                        <span class="kw">await</span> tts.send_text(sentence)</span><span class="mk">3</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">297</span><span class="tx">                    <span class="kw">await</span> tts.end_turn()</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">306</span><span class="tx">        <span class="kw">async for</span> event <span class="kw">in</span> merge_async_iters(process_upstream(), tts.receive_events()):</span><span class="mk">4</span></div>
+<div class="ln"><span class="no">307</span><span class="tx">            <span class="kw">yield</span> event</span></div>
+</div>
+<div class="callouts">
+<div class="callout"><span class="mk">1</span><p><b>Connect</b> to Cartesia.</p></div>
+<div class="callout"><span class="mk">2</span><p>Cut off every <b>complete sentence</b> (ends in . ! or ?).</p></div>
+<div class="callout"><span class="mk">3</span><p><b>Send it now</b>, while the AI keeps writing.</p></div>
+<div class="callout"><span class="mk">4</span><p>Pass the messages on <b>and</b> receive the voice, at the same time.</p></div>
+<div class="runit"><p><span>$</span> make speak</p><small>type a sentence and hear it, piece by piece</small></div>
+</div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>37</p></div>
+<aside>Point at the split line: it cuts off finished sentences from the text collected so far. Then send_text straight away. merge_async_iters runs two loops at once: our messages going through, and Cartesia's voice coming back. Run make speak.</aside>
+</section>

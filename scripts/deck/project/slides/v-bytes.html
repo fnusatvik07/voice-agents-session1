@@ -1,0 +1,16 @@
+<section id="v-bytes">
+<p class="kicker listen">Part 1 · What voice is · Video</p>
+<h2>Each number is stored as two bytes</h2>
+<div class="vrow">
+<img class="vid" src="/_blob/cd4a338dd4d19c4f1fafb83188f2067a" data-video="/_blob/37c922e63c9686eb98b9a93b2ba7c4b2" data-video-sound="on" data-video-loop="off" data-video-start="click" alt="Animation: one measurement, 1375, is written in bits, split into two bytes, 95 and 5, and repeated 16,000 times per second.">
+<div class="side">
+<p class="label">What to notice</p>
+<div class="step"><p class="n">1</p><p>A bit is a 0 or a 1. Eight bits make one byte.</p></div>
+<div class="step"><p class="n">2</p><p>One byte only counts to 255, so each measurement uses two.</p></div>
+<div class="step"><p class="n">3</p><p>This format is called PCM16. You'll see it in the code.</p></div>
+<p class="takeaway">Two bytes, 16,000 times a second: 32,000 bytes for every second of voice.</p>
+</div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>12</p></div>
+<aside>Don't worry about the binary in detail. The take-home is the arithmetic: two bytes per measurement, sixteen thousand measurements per second, so thirty two thousand bytes per second. When you see pcm underscore s16le or PCM16 in the code later, this is all it means: sixteen-bit numbers, one after the other.</aside>
+</section>

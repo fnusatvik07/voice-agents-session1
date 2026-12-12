@@ -1,0 +1,32 @@
+<section id="server-code">
+<p class="kicker ">Part 4 · Your own server</p>
+<h2>The server, line by line</h2>
+<p class="file">📄 <b>sandwich_agent/main.py</b></p>
+<div class="codewrap">
+<div class="codebox">
+<div class="ln on"><span class="no">333</span><span class="tx">@app.websocket(<span class="st">&quot;/ws&quot;</span>)</span><span class="mk">1</span></div>
+<div class="ln"><span class="no">334</span><span class="tx"><span class="kw">async def</span> websocket_endpoint(websocket: WebSocket):</span></div>
+<div class="ln"><span class="no">335</span><span class="tx">    <span class="kw">await</span> websocket.accept()                     # the line is open, and stays open</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">341</span><span class="tx">    <span class="kw">async def</span> websocket_audio_stream() -&gt; AsyncIterator[bytes]:</span><span class="mk">2</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">343</span><span class="tx">        <span class="kw">while</span> True:                              # <span class="kw">for</span> the whole call...</span></div>
+<div class="ln"><span class="no">344</span><span class="tx">            data = <span class="kw">await</span> websocket.receive_bytes()   # ...wait <span class="kw">for</span> the next voice piece</span></div>
+<div class="ln"><span class="no">345</span><span class="tx">            <span class="kw">yield</span> data                           # ...and hand it to the pipeline</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">356</span><span class="tx">    output_stream = pipeline.atransform(websocket_audio_stream())</span><span class="mk">3</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">363</span><span class="tx">    <span class="kw">async for</span> event <span class="kw">in</span> output_stream:</span></div>
+<div class="ln on"><span class="no">364</span><span class="tx">        <span class="kw">await</span> websocket.send_json(event_to_dict(event))</span><span class="mk">4</span></div>
+</div>
+<div class="callouts">
+<div class="callout"><span class="mk">1</span><p>The browser connects to <code>/ws</code>. One call of this function = one phone call.</p></div>
+<div class="callout"><span class="mk">2</span><p>The browser's voice pieces, one at a time.</p></div>
+<div class="callout"><span class="mk">3</span><p>Push them through the <b>pipeline</b>: LISTEN | THINK | SPEAK.</p></div>
+<div class="callout"><span class="mk">4</span><p>Send <b>every message</b> back to the browser as JSON.</p></div>
+
+</div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>42</p></div>
+<aside>This is the bottom of main.py. Ten lines: accept the call, turn the incoming voice pieces into a stream, push it through the pipeline, send every message back. Agent Studio's server.py is this same code plus a timestamp.</aside>
+</section>

@@ -1,0 +1,41 @@
+<section id="think-code" class="think">
+<p class="kicker think">Part 3 · The Sandwich project · THINK</p>
+<h2><code>_agent_stream</code>, line by line</h2>
+<p class="file">📄 <b>sandwich_agent/main.py</b></p>
+<div class="codewrap">
+<div class="codebox">
+<div class="ln"><span class="no">162</span><span class="tx"><span class="kw">async def</span> _agent_stream(</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">187</span><span class="tx">    thread_id = str(uuid4())</span><span class="mk">1</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">190</span><span class="tx">    <span class="kw">async for</span> event <span class="kw">in</span> event_stream:</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">192</span><span class="tx">        <span class="kw">yield</span> event</span><span class="mk">2</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">195</span><span class="tx">        <span class="kw">if</span> event.type == <span class="st">&quot;stt_output&quot;</span>:</span><span class="mk">3</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">203</span><span class="tx">            stream = agent.astream(</span><span class="mk">4</span></div>
+<div class="ln"><span class="no">204</span><span class="tx">                {<span class="st">&quot;messages&quot;</span>: [HumanMessage(content=event.transcript)]},</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">206</span><span class="tx">                stream_mode=[<span class="st">&quot;messages&quot;</span>, <span class="st">&quot;updates&quot;</span>],</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">209</span><span class="tx">            <span class="kw">async for</span> mode, payload <span class="kw">in</span> stream:</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">214</span><span class="tx">                        <span class="kw">yield</span> AgentChunkEvent.create(message.text)</span><span class="mk">5</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">223</span><span class="tx">                                <span class="kw">yield</span> ToolCallEvent.create(</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">237</span><span class="tx">            <span class="kw">yield</span> AgentEndEvent.create()</span></div>
+</div>
+<div class="callouts">
+<div class="callout"><span class="mk">1</span><p>One id per phone call: the agent's <b>memory</b> for this caller.</p></div>
+<div class="callout"><span class="mk">2</span><p><b>Pass every message on</b>, so nothing gets lost.</p></div>
+<div class="callout"><span class="mk">3</span><p>Only a <b>finished sentence</b> starts the agent.</p></div>
+<div class="callout"><span class="mk">4</span><p>Run the agent and get its work <b>as it happens</b>.</p></div>
+<div class="callout"><span class="mk">5</span><p>Give out each piece of the reply (<code>agent_chunk</code>) and each tool call.</p></div>
+<div class="runit"><p><span>$</span> make think</p><small></small></div>
+</div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>35</p></div>
+<aside>Five lines to point at. The pattern, pass everything on, react to the one you care about, add your own messages, is the same in all three stages.</aside>
+</section>

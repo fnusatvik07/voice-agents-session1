@@ -1,0 +1,32 @@
+<section id="think-tools" class="think">
+<p class="kicker think">Part 3 · The Sandwich project · THINK</p>
+<h2>The tools and the agent</h2>
+<p class="file">📄 <b>sandwich_agent/main.py</b></p>
+<div class="codewrap">
+<div class="codebox">
+<div class="ln on"><span class="no">54</span><span class="tx"><span class="kw">def</span> add_to_order(item: str, quantity: int) -&gt; str:</span><span class="mk">1</span></div>
+<div class="ln on"><span class="no">55</span><span class="tx">    <span class="st">&quot;&quot;</span>&quot;Add an item to the customer&#x27;s sandwich order.</span><span class="mk">2</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">65</span><span class="tx">    <span class="kw">return</span> f<span class="st">&quot;Added {quantity} x {item} to the order.&quot;</span></span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">68</span><span class="tx"><span class="kw">def</span> confirm_order(order_summary: str) -&gt; str:</span></div>
+<div class="ln"><span class="no">69</span><span class="tx">    <span class="st">&quot;&quot;</span>&quot;Send the final order to the kitchen.</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">94</span><span class="tx">agent = create_agent(</span><span class="mk">3</span></div>
+<div class="ln"><span class="no">95</span><span class="tx">    model=os.getenv(<span class="st">&quot;LLM_MODEL&quot;</span>, <span class="st">&quot;anthropic:claude-haiku-4-5&quot;</span>),  # ENHANCED: choose the model <span class="kw">in</span> .env</span></div>
+<div class="ln"><span class="no">96</span><span class="tx">    tools=[add_to_order, confirm_order],</span></div>
+<div class="ln"><span class="no">97</span><span class="tx">    system_prompt=system_prompt,</span></div>
+<div class="ln on"><span class="no">98</span><span class="tx">    checkpointer=InMemorySaver(),</span><span class="mk">4</span></div>
+<div class="ln"><span class="no">99</span><span class="tx">)</span></div>
+</div>
+<div class="callouts">
+<div class="callout"><span class="mk">1</span><p>A <b>tool</b> is a normal function. The AI fills in <code>item</code> and <code>quantity</code>.</p></div>
+<div class="callout"><span class="mk">2</span><p>The <b>description</b> tells the AI when to use it.</p></div>
+<div class="callout"><span class="mk">3</span><p><code>create_agent</code>: the model, the tools and the instructions together.</p></div>
+<div class="callout"><span class="mk">4</span><p><b>Memory</b>, so "make that two" makes sense in the next sentence.</p></div>
+<div class="runit"><p><span>$</span> make think</p><small>type as the customer and watch the tool calls</small></div>
+</div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>34</p></div>
+<aside>Point at add_to_order: it just returns a sentence. The AI decides when to call it by reading the description. Then create_agent: model, tools, system prompt, memory. Run make think and type: can I get a ham sandwich with cheddar. You'll see tool_call add_to_order, then the reply.</aside>
+</section>

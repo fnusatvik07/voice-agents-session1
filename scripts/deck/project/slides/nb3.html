@@ -1,0 +1,10 @@
+<section id="nb3" class="split">
+<div class="txt"><p class="badge">Switch to your laptop</p>
+<h2>Notebook 3 · LangChain's agent, step by step</h2>
+<p class="body" style="margin-top:22px">Open <code>notebooks/3_the_sandwich_project.ipynb</code></p>
+<table class="tbl"><tr><th>Step</th><th>What we do</th></tr><tr><td class="k ">1</td><td>voice comes in, a piece every 0.1 s</td></tr><tr><td class="k listen">2</td><td>LISTEN: <code>_stt_stream</code> turns pieces into text</td></tr><tr><td class="k think">3</td><td>THINK: tools, <code>create_agent</code>, <code>_agent_stream</code></td></tr><tr><td class="k speak">4</td><td>SPEAK: <code>_tts_stream</code> turns the reply into voice</td></tr><tr><td class="k ">5–6</td><td>join them, then a whole order</td></tr></table>
+</div>
+<img class="pic" src="/_blob/231c0c11dfeadb02f203c2157e010f9d" alt="A laptop with a small sandwich on a plate beside it.">
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>32</p></div>
+<aside>We run LangChain's own main.py one piece at a time, a few lines per step. Step 1 shows voice arriving as small pieces. Step 2 runs _stt_stream on them and the text appears. Step 3 runs the agent on that sentence and shows the tool call. Step 4 turns a reply into voice. Step 5 nests the three and you hear the agent; then we show main.py's pipeline line, which is the same join written with |.</aside>
+</section>

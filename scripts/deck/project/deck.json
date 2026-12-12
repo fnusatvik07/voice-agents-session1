@@ -1,0 +1,112 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-12T10:00:00Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Voice Agents Cohort \u00b7 Session 1",
+ "order": [
+  "cover",
+  "agenda",
+  "how",
+  "why-div",
+  "why-now",
+  "use-cases",
+  "roi",
+  "voice-div",
+  "v-sound",
+  "v-mic",
+  "v-pitch",
+  "v-bytes",
+  "key-numbers",
+  "v-text",
+  "statement-ai",
+  "v-packets",
+  "v-enter",
+  "nb1",
+  "agent-div",
+  "three-jobs",
+  "words",
+  "v-turn",
+  "v-two-ways",
+  "compare",
+  "v-streaming",
+  "run-compare",
+  "project-div",
+  "arch",
+  "messages",
+  "v-pipeline",
+  "listen-what",
+  "listen-code",
+  "think-what",
+  "think-tools",
+  "think-code",
+  "speak-what",
+  "speak-code",
+  "pipe-code",
+  "terminal",
+  "server-div",
+  "v-websocket",
+  "server-code",
+  "studio",
+  "studio-shop",
+  "market-div",
+  "stack",
+  "stt-models",
+  "tts-models",
+  "brains",
+  "frameworks",
+  "platforms",
+  "choose",
+  "recap",
+  "next"
+ ],
+ "sections": {
+  "s0": {
+   "description": "Welcome, the six parts, and how each idea is taught",
+   "start": "cover"
+  },
+  "s1": {
+   "description": "Why voice agents, and where they pay off",
+   "start": "why-div"
+  },
+  "s2": {
+   "description": "What voice is: wiggles, numbers, bytes, packets",
+   "start": "voice-div"
+  },
+  "s3": {
+   "description": "What a voice agent is, and the two ways to build one",
+   "start": "agent-div"
+  },
+  "s4": {
+   "description": "The Sandwich project, file by file",
+   "start": "project-div"
+  },
+  "s5": {
+   "description": "Your own server, then a live demo",
+   "start": "server-div"
+  },
+  "s6": {
+   "description": "The market map, recap and next class",
+   "start": "market-div"
+  }
+ },
+ "faces": {
+  "poppins": {
+   "family": "Poppins",
+   "href": "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+  }
+ },
+ "designSystems": []
+}

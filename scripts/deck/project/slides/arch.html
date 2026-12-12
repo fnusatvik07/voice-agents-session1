@@ -1,0 +1,12 @@
+<section id="arch">
+<p class="kicker ">Part 3 · The Sandwich project</p>
+<h2>The whole agent is three stages joined together</h2>
+<img class="dia" src="/_blob/9836a11eccc1c8b658a9e7882fef331b" alt="">
+<div class="keys">
+<div class="key"><h3>1 · LISTEN</h3><p><code>_stt_stream</code> sends the voice to AssemblyAI and gives back text.</p></div>
+<div class="key"><h3>2 · THINK</h3><p><code>_agent_stream</code> runs the LangChain agent on each finished sentence.</p></div>
+<div class="key"><h3>3 · SPEAK</h3><p><code>_tts_stream</code> sends the reply to Cartesia and gives back voice.</p></div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>28</p></div>
+<aside>This is the map for the whole part. Three functions in main.py, one per job, and one line at the bottom joins them: pipeline equals LISTEN pipe THINK pipe SPEAK. We'll take them one at a time, always in the same order: what it does, the code, run it.</aside>
+</section>

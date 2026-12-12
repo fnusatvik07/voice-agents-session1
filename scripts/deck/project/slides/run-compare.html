@@ -1,0 +1,17 @@
+<section id="run-compare">
+<p class="kicker think">Run it</p>
+<h2>Both ways, same customer, in the terminal</h2>
+<div class="term" style="margin-top:40px"><div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="p">$</span> make compare
+
+<span class="listen">LISTEN</span>  1.91 s   Hi there! Can I get a turkey sandwich with Swiss cheese...
+<span class="think">THINK</span>   1.29 s   Sure, one turkey sandwich with Swiss cheese, lettuce and mustard.
+<span class="speak">SPEAK</span>   1.72 s   80,640 bytes of voice
+<span class="s2s">ONE</span>     0.70 s   one model heard it and answered with voice
+
+  Sandwich (by hand)   <span class="think">████████████████████████████</span> 4.91 s
+  Speech-to-Speech     <span class="s2s">████</span> 0.70 s</pre></div>
+<p class="body" style="margin-top:30px">Done one step after another, the Sandwich is slow. The project fixes that by <b>streaming</b>: every part starts before the previous one has finished.</p>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>26</p></div>
+<aside>Run make compare live. It sends the same recorded sentence two ways. First the Sandwich, step by step: speech to text, then the LLM, then text to speech, each waiting for the one before. Then Speech-to-Speech: one model hears and answers. The numbers change every run; that's normal. The point: done one after another, the Sandwich makes the customer wait several seconds. The next part shows how the real project removes that wait by streaming. Both answers play at the end so the room can hear the difference in voice too.</aside>
+</section>

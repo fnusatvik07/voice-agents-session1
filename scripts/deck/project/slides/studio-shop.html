@@ -1,0 +1,33 @@
+<section id="studio-shop" class="think">
+<p class="kicker think">Part 4 · Your own server</p>
+<h2>Agent Studio's shop: a database and twelve tools</h2>
+<p class="file">📄 <b>agent_studio/shop.py</b></p>
+<div class="codewrap">
+<div class="codebox">
+<div class="ln on"><span class="no">130</span><span class="tx"><span class="kw">def</span> add_to_order(item: str, quantity: int = 1, notes: str = <span class="st">&quot;&quot;</span>) -&gt; str:</span><span class="mk">1</span></div>
+<div class="gap">⋮</div>
+<div class="ln"><span class="no">138</span><span class="tx">    row = find_item(item)</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">141</span><span class="tx">    <span class="kw">if</span> not row[<span class="st">&quot;in_stock&quot;</span>]:</span><span class="mk">2</span></div>
+<div class="ln"><span class="no">142</span><span class="tx">        <span class="kw">return</span> f&quot;Sorry, {row[<span class="st">&#x27;name&#x27;</span>]} is sold out today. Suggest another item.&quot;</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">145</span><span class="tx">        con.execute(<span class="st">&quot;INSERT INTO order_items VALUES (?, ?, ?, ?, ?)&quot;</span>, (open_order_id(), row[<span class="st">&quot;name&quot;</span>], quantity, notes, price))</span><span class="mk">3</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">258</span><span class="tx">TOOLS = [get_menu, todays_special, check_allergens,</span><span class="mk">4</span></div>
+<div class="ln"><span class="no">259</span><span class="tx">         add_to_order, change_quantity, view_order, apply_coupon, set_pickup_time,</span></div>
+<div class="ln"><span class="no">260</span><span class="tx">         confirm_order, cancel_order, order_status, store_info]</span></div>
+<div class="gap">⋮</div>
+<div class="ln on"><span class="no">307</span><span class="tx">main.agent = agent</span><span class="mk">5</span></div>
+</div>
+<div class="callouts">
+<div class="callout"><span class="mk">1</span><p>The same kind of tool, now with notes for toppings.</p></div>
+<div class="callout"><span class="mk">2</span><p>It <b>checks the database</b>: sold out = refused.</p></div>
+<div class="callout"><span class="mk">3</span><p>It <b>writes the order</b> to the database.</p></div>
+<div class="callout"><span class="mk">4</span><p>Twelve tools: menu, specials, allergens, order, coupons, pickup, confirm, cancel, status, shop info.</p></div>
+<div class="callout"><span class="mk">5</span><p>LISTEN and SPEAK stay LangChain's: <b>only the brain changes</b>.</p></div>
+<div class="runit"><p><span>$</span> make studio</p><small>read shop.py → server.py → web/app.js</small></div>
+</div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>44</p></div>
+<aside>The only new idea here is that tools can read and write a real database. add_to_order looks the item up in the menu table, refuses it if it's sold out, and inserts the line. The agent gets six tools. And we plug it into LangChain's pipeline by setting main.agent. Then the reading order for the folder: shop.py, server.py, then the page's app.js.</aside>
+</section>

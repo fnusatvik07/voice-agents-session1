@@ -1,0 +1,21 @@
+<section id="pipe-code">
+<p class="kicker ">Part 3 · The Sandwich project</p>
+<h2>Join them: the whole agent in one line</h2>
+<p class="file">📄 <b>sandwich_agent/main.py</b></p>
+<div class="codewrap">
+<div class="codebox">
+<div class="ln on"><span class="no">313</span><span class="tx">pipeline = (</span><span class="mk">1</span></div>
+<div class="ln"><span class="no">314</span><span class="tx">    RunnableGenerator(_stt_stream)  # Audio -&gt; STT events</span></div>
+<div class="ln"><span class="no">315</span><span class="tx">    | RunnableGenerator(_agent_stream)  # STT events -&gt; STT + Agent events</span></div>
+<div class="ln on"><span class="no">316</span><span class="tx">    | RunnableGenerator(_tts_stream)  # STT + Agent events -&gt; All events</span><span class="mk">2</span></div>
+<div class="ln"><span class="no">317</span><span class="tx">)</span></div>
+</div>
+<div class="callouts">
+<div class="callout"><span class="mk">1</span><p><code>RunnableGenerator</code> wraps each stage so LangChain can join them.</p></div>
+<div class="callout"><span class="mk">2</span><p><code>|</code> means <b>feed into</b>: LISTEN → THINK → SPEAK, in the order the sound flows.</p></div>
+<div class="runit"><p><span>$</span> make agent</p><small>the whole order, three sentences, spoken aloud (make agent-mic: talk to it)</small></div>
+</div>
+</div>
+<div class="foot"><p>Voice Agents Cohort · Session 1</p><p>38</p></div>
+<aside>This is the line we started from. Now every part of it means something. Run make agent: the three recorded sentences go through, you see every message and hear every reply. Then make agent-mic with headphones and order yourself.</aside>
+</section>
