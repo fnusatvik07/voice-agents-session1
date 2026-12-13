@@ -17,3 +17,6 @@ assets/audio/narration/
 # not part of the course repo: a local copy of LangChain's original demo, and older drafts
 reference/
 archive/
+
+# Session 2 is its own repository
+session2/
